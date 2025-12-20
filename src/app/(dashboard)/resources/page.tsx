@@ -4,16 +4,15 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
-    BookOpen,
-    FileText,
     Video,
+    Clock,
+    Sparkles,
     Lightbulb,
-    Download,
-    ExternalLink,
     GraduationCap,
-    Sparkles
+    FileText
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export default function ResourcesPage() {
     const resources = [
@@ -65,88 +64,48 @@ export default function ResourcesPage() {
                     </p>
                 </div>
 
-                {/* Featured Resource */}
-                <Card className="mb-12 border-0 shadow-xl bg-gradient-to-br from-gray-900 to-gray-800 text-white overflow-hidden relative">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                    <CardContent className="p-8 lg:p-12 relative z-10">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                            <div>
-                                <span className="px-3 py-1 rounded-full bg-primary text-xs font-bold uppercase tracking-wider mb-4 inline-block">
-                                    Featured Guide
-                                </span>
-                                <h2 className="text-3xl font-bold mb-4">The Ultimate GCE Success Roadmap 2024</h2>
-                                <p className="text-gray-300 mb-8 text-lg">
-                                    A comprehensive step-by-step guide on how to structure your revision, manage exam stress, and achieve 'A' grades in all your subjects.
-                                </p>
-                                <Button size="lg" className="rounded-xl px-8 h-14 text-lg gap-2">
-                                    <Download className="h-5 w-5" />
-                                    Download Free Guide
-                                </Button>
+                {/* Coming Soon Section */}
+                <div className="mt-12 text-center py-20 bg-white rounded-3xl shadow-xl border border-gray-100 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+                    <div className="relative z-10">
+                        <div className="bg-primary/10 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                            <Clock className="h-10 w-10 text-primary" />
+                        </div>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-4">Resources Coming Soon</h2>
+                        <p className="text-lg text-gray-600 max-w-xl mx-auto mb-10">
+                            We're curating the highest quality study materials, past papers, and expert guides to help you dominate your GCE exams. Stay tuned!
+                        </p>
+                        <div className="flex justify-center gap-4">
+                            <div className="px-6 py-3 rounded-xl bg-gray-50 border border-gray-100 flex items-center gap-3">
+                                <FileText className="h-5 w-5 text-blue-500" />
+                                <span className="font-medium text-gray-700">Past Papers</span>
                             </div>
-                            <div className="hidden lg:flex justify-center">
-                                <div className="w-64 h-80 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 flex items-center justify-center p-8">
-                                    <BookOpen className="h-32 w-32 text-white/50" />
-                                </div>
+                            <div className="px-6 py-3 rounded-xl bg-gray-50 border border-gray-100 flex items-center gap-3">
+                                <Video className="h-5 w-5 text-red-500" />
+                                <span className="font-medium text-gray-700">Video Lessons</span>
+                            </div>
+                            <div className="px-6 py-3 rounded-xl bg-gray-50 border border-gray-100 flex items-center gap-3">
+                                <Lightbulb className="h-5 w-5 text-amber-500" />
+                                <span className="font-medium text-gray-700">Study Tips</span>
                             </div>
                         </div>
-                    </CardContent>
-                </Card>
-
-                {/* Resource Categories */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {resources.map((section, idx) => (
-                        <div key={idx} className="space-y-6">
-                            <div className="flex items-center gap-3 mb-2">
-                                <div className="p-2 rounded-lg bg-white shadow-sm border border-gray-100">
-                                    {section.icon}
-                                </div>
-                                <h3 className="text-xl font-bold text-gray-900">{section.category}</h3>
-                            </div>
-
-                            <div className="space-y-4">
-                                {section.items.map((item, itemIdx) => (
-                                    <motion.div
-                                        key={itemIdx}
-                                        whileHover={{ x: 5 }}
-                                        className="group cursor-pointer"
-                                    >
-                                        <Card className="border-0 shadow-sm hover:shadow-md transition-all bg-white">
-                                            <CardContent className="p-4">
-                                                <div className="flex justify-between items-start mb-2">
-                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/5 px-2 py-0.5 rounded">
-                                                        {item.type}
-                                                    </span>
-                                                    <ExternalLink className="h-4 w-4 text-gray-300 group-hover:text-primary transition-colors" />
-                                                </div>
-                                                <h4 className="font-semibold text-gray-800 mb-1 group-hover:text-primary transition-colors">
-                                                    {item.title}
-                                                </h4>
-                                                <p className="text-xs text-gray-500">
-                                                    {item.duration || item.size}
-                                                </p>
-                                            </CardContent>
-                                        </Card>
-                                    </motion.div>
-                                ))}
-                            </div>
-
-                            <Button variant="ghost" className="w-full text-primary hover:text-primary hover:bg-primary/5 rounded-xl">
-                                View All {section.category}
-                            </Button>
-                        </div>
-                    ))}
+                    </div>
                 </div>
 
                 {/* Bottom CTA */}
                 <div className="mt-20 p-8 rounded-3xl bg-primary/5 border border-primary/10 text-center">
                     <GraduationCap className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">Need Personalized Help?</h3>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">Want to be notified?</h3>
                     <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-                        Join our premium mentorship program and get direct access to top-performing GCE alumni and subject experts.
+                        We'll announce the launch of our resource hub on our social channels and via email to all registered students.
                     </p>
-                    <Button variant="outline" className="rounded-xl px-8 border-primary text-primary hover:bg-primary hover:text-white">
-                        Learn More About Mentorship
-                    </Button>
+                    <Link href="/">
+                        <Button variant="outline" className="rounded-xl px-8 border-primary text-primary hover:bg-primary hover:text-white">
+                            Back to Home
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </DashboardLayout>

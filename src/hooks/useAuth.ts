@@ -30,7 +30,7 @@ export function useAuth() {
                 const response = await api.get('/auth/me/');
                 const userData = response.data;
 
-                if (userData.is_admin && !window.location.pathname.startsWith('/admin')) {
+                if (userData.is_admin && !window.location.pathname.startsWith('/admin') && !window.location.pathname.startsWith('/quiz')) {
                     router.push('/admin');
                     return;
                 }

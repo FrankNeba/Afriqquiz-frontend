@@ -8,6 +8,7 @@ import api from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { MathRenderer } from '@/components/ui/MathRenderer';
 
 interface Choice {
     id: number;
@@ -128,7 +129,9 @@ export default function QuizReviewPage() {
                                         <CardTitle className="text-base sm:text-lg">
                                             Question {index + 1} ({answer.marks} {answer.marks === 1 ? 'mark' : 'marks'})
                                         </CardTitle>
-                                        <p className="mt-2 text-sm sm:text-base text-gray-700">{answer.question_text}</p>
+                                        <div className="mt-2 text-sm sm:text-base text-gray-700">
+                                            <MathRenderer text={answer.question_text} />
+                                        </div>
                                         {answer.question_image && (
                                             <img
                                                 src={answer.question_image}
@@ -169,7 +172,9 @@ export default function QuizReviewPage() {
                                             className={`p-2 sm:p-3 rounded border-2 ${bgColor} ${borderColor} ${textColor}`}
                                         >
                                             <div className="flex items-center justify-between gap-2">
-                                                <span className="text-sm sm:text-base flex-1">{choice.text}</span>
+                                                <span className="text-sm sm:text-base flex-1">
+                                                    <MathRenderer text={choice.text} />
+                                                </span>
                                                 <div className="flex items-center gap-2 flex-shrink-0">
                                                     {isSelected && !isCorrect && (
                                                         <span className="text-xs font-semibold text-red-600 whitespace-nowrap">Your Answer</span>

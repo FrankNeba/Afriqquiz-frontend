@@ -44,8 +44,9 @@ export function QuizUploadForm() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
-      if (!selectedFile.name.endsWith('.docx')) {
-        setMessage('error:Please select a .docx file');
+      const fileName = selectedFile.name.toLowerCase();
+      if (!fileName.endsWith('.docx') && !fileName.endsWith('.pdf')) {
+        setMessage('error:Please select a .docx or .pdf file');
         setFile(null);
         return;
       }
@@ -150,14 +151,14 @@ export function QuizUploadForm() {
           Upload New Quiz
         </CardTitle>
         <CardDescription className="text-center text-base">
-          Upload a Word document (.docx) containing quiz questions
+          Upload a Word document (.docx) or PDF (.pdf) containing quiz questions
         </CardDescription>
       </CardHeader>
       <CardContent className="px-10 pb-10">
         {message && (
           <div className={`p-4 rounded-lg mb-6 border-l-4 ${message.startsWith('success')
-              ? 'bg-green-50 border-green-500 text-green-700'
-              : 'bg-red-50 border-red-500 text-red-700'
+            ? 'bg-green-50 border-green-500 text-green-700'
+            : 'bg-red-50 border-red-500 text-red-700'
             }`}>
             <p className="text-sm font-medium whitespace-pre-line">
               {message.split(':')[1]}
@@ -240,11 +241,11 @@ export function QuizUploadForm() {
 
           <div className="space-y-2">
             <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-              <Upload className="h-4 w-4" /> Question File (.docx)
+              <Upload className="h-4 w-4" /> Question File (.docx, .pdf)
             </label>
             <Input
               type="file"
-              accept=".docx"
+              accept=".docx,.pdf"
               onChange={handleFileChange}
               className="cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/90"
               required

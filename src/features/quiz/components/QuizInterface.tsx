@@ -6,6 +6,7 @@ import api from '@/lib/api';
 import { Maximize, Minimize, Clock, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { MathRenderer } from '@/components/ui/MathRenderer';
 
 interface Question {
   id: number;
@@ -147,7 +148,9 @@ export function QuizInterface({ quizId }: { quizId: string }) {
               <div className="flex gap-4">
                 <span className="font-bold text-muted-foreground text-lg">Q{idx + 1}</span>
                 <div className="flex-1">
-                  <p className="text-lg font-medium text-gray-900 mb-6 leading-relaxed">{q.text}</p>
+                  <div className="text-lg font-medium text-gray-900 mb-6 leading-relaxed">
+                    <MathRenderer text={q.text} />
+                  </div>
                   {q.image && (
                     <div className="mb-6">
                       <img
@@ -173,7 +176,9 @@ export function QuizInterface({ quizId }: { quizId: string }) {
                           checked={answers[q.id] === choice.id}
                           onChange={() => handleOptionSelect(q.id, choice.id)}
                         />
-                        <span className="ml-3 text-gray-700">{choice.text}</span>
+                        <span className="ml-3 text-gray-700">
+                          <MathRenderer text={choice.text} />
+                        </span>
                       </label>
                     ))}
                   </div>
